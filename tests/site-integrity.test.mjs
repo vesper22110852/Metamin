@@ -17,8 +17,6 @@ test("local HTML links, asset paths and fragment targets resolve", () => {
       const url = new URL(attribute, `https://test.example/Metamin/${file}`);
       const relative = decodeURIComponent(url.pathname).replace(/^\/Metamin\//, "");
       const target = resolve(root, relative || "index.html");
-      // Ignore the future CV path inside the explanatory HTML comment.
-      if (attribute === "assets/Metamin-CV.pdf") continue;
       assert.ok(target.startsWith(root), `${file}: escaped root ${attribute}`);
       assert.ok(existsSync(target), `${file}: missing ${attribute}`);
       if (url.hash) {
@@ -29,7 +27,7 @@ test("local HTML links, asset paths and fragment targets resolve", () => {
   }
 });
 
-test("academic home uses supplied photo and contacts, with an honest CV state", () => {
+test("academic home uses supplied photo and contacts, and links to the CV download", () => {
   const home = readFileSync(join(root, "index.html"), "utf8");
   const about = readFileSync(join(root, "about.html"), "utf8");
   assert.match(home, /src="assets\/portrait\.jpg"/);
@@ -44,8 +42,8 @@ test("academic home uses supplied photo and contacts, with an honest CV state", 
     assert.ok(!html.includes("gunyeal"));
   }
   assert.match(about, /I study metasurfaces and inverse design/);
-  assert.match(about, /class="cv-download"[^>]* disabled/);
-  assert.match(about, /Not uploaded yet/);
+  assert.match(about, /<a class="cv-download" href="assets\/Metamin-CV\.pdf" download="Seokmin-Kim-CV\.pdf">/);
+  assert.equal(readFileSync(join(root, "assets/Metamin-CV.pdf")).subarray(0, 5).toString("ascii"), "%PDF-");
 });
 
 test("all pages share five navigation items and a cache-versioned blue theme", () => {

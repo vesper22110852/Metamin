@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 400 400" role="img" aria-label="MIST Ocean">
+  <title>MIST · Ocean</title>
+  <defs>
+    <radialGradient id="night" cx=".26" cy="-.22" r="1.14">
+      <stop stop-color="#003579"/><stop offset=".43" stop-color="#001740"/><stop offset=".75" stop-color="#010d30"/><stop offset="1" stop-color="#001039"/>
+    </radialGradient>
+    <linearGradient id="edge" x2=".34" y2="1"><stop stop-color="#1266b5"/><stop offset=".23" stop-color="#001743"/><stop offset="1" stop-color="#000b27"/></linearGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="234" y1="162" x2="307" y2="223">
+      <stop stop-color="#001446"/><stop offset=".26" stop-color="#00429f"/><stop offset=".56" stop-color="#006ae5"/><stop offset=".73" stop-color="#0085ff"/><stop offset=".84" stop-color="#0078f7"/><stop offset="1" stop-color="#004cc6"/>
+    </linearGradient>
+    <linearGradient id="end" gradientUnits="userSpaceOnUse" x1="388" y1="160" x2="482" y2="248">
+      <stop stop-color="#001344"/><stop offset=".19" stop-color="#0053be"/><stop offset=".37" stop-color="#0084ff"/><stop offset=".59" stop-color="#00caff"/><stop offset=".69" stop-color="#00ddff"/><stop offset=".84" stop-color="#00c7ff"/><stop offset="1" stop-color="#0063ff"/>
+    </linearGradient>
+    <linearGradient id="rise" gradientUnits="userSpaceOnUse" x1="192" y1="116" x2="161" y2="306">
+      <stop stop-color="#b9ffe5"/><stop offset=".22" stop-color="#96ffda"/><stop offset=".38" stop-color="#59fdcf"/><stop offset=".55" stop-color="#00fbd5"/><stop offset=".72" stop-color="#00e7f9"/><stop offset=".85" stop-color="#00c9ff"/><stop offset="1" stop-color="#0381ff"/>
+    </linearGradient>
+    <linearGradient id="crest" gradientUnits="userSpaceOnUse" x1="352" y1="112" x2="320" y2="313">
+      <stop stop-color="#b4ffe2"/><stop offset=".15" stop-color="#92ffda"/><stop offset=".34" stop-color="#37face"/><stop offset=".48" stop-color="#00fadd"/><stop offset=".64" stop-color="#00e4f7"/><stop offset=".80" stop-color="#00b9ff"/><stop offset="1" stop-color="#18ffff"/>
+    </linearGradient>
+    <radialGradient id="light"><stop stop-color="#18fffe"/><stop offset="1" stop-color="#00faff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glint"><stop stop-color="#00ffc9"/><stop offset="1" stop-color="#00ffcf" stop-opacity="0"/></radialGradient>
+    <path id="wave" d="M101.6 245.1 C105 260 114 272 125 269 C156 262 155 111.3 229 111.3 C278 111.3 281 178 302.4 232.5 C318.9 182 331.7 111.4 378.4 111.4 C437 111.4 435 240 461 262.4 C471.6 271.2 481.8 261.4 484.4 245.2 C481.3 274.8 465 294.8 447.5 294.8 C403 294.8 398.7 215.6 372.3 206.3 C354.4 263.6 340 313.6 300.5 313.6 C252.5 313.6 246 215.3 215.4 206 C196.8 262.5 179.9 303.5 147 303.5 C123.9 303.5 107.2 281.4 101.6 245.1Z"/>
+    <clipPath id="cut"><use href="#wave"/></clipPath>
+  </defs>
+  <rect x=".6" y=".6" width="398.8" height="398.8" rx="87" fill="url(#night)" stroke="url(#edge)" stroke-width="1.2"/>
+  <g transform="translate(-93 -25.74) scale(1 1.035)">
+    <g clip-path="url(#cut)">
+      <path fill="url(#fold)" d="M90 95H500V330H90Z"/>
+      <path fill="url(#end)" d="M349 95H500V330H349Z"/>
+      <ellipse cx="426" cy="282" rx="41" ry="43" fill="url(#light)"/>
+      <ellipse cx="245" cy="286" rx="39" ry="49" fill="url(#light)"/>
+      <path fill="url(#rise)" d="M90 94H291V198C282 162 276 139.4 258.4 139.4C237.7 139.4 226.4 176 215.4 206L216 324H90Z"/>
+      <ellipse cx="137" cy="263" rx="41" ry="28" fill="url(#light)" opacity=".53"/>
+      <path fill="url(#crest)" d="M245 251C252 267 259 282.7 270.5 282.7C285.8 282.7 295.2 255 302.4 232.5L275 98H435V191C429 164 425.7 141 410.2 141C392.1 141 382.4 178 372.3 206.3L372 326H245Z"/>
+      <ellipse cx="417" cy="128" rx="19" ry="13" fill="url(#glint)"/>
+    </g>
+  </g>
+</svg>

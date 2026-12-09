@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const root = new URL('../', import.meta.url);
+const text = name => readFileSync(new URL(name, root), 'utf8');
+test('MIST home download points to a Windows installer with a matching public checksum', () => {
+  const home = text('index.html');
+  const link = home.match(/<a class="mist-download" href="(assets\/mist\/([^/]+)\/([^"]+))" download="([^"]+)"/);
+  assert.ok(link);
+  const [, href, version, filename, download] = link;
+  assert.equal(filename, 'MIST-' + version + '-Windows-x64-Setup.exe');
+  assert.equal(download, filename);
+  const bytes = readFileSync(new URL(href, root));
+  assert.equal(bytes.toString('ascii', 0, 2), 'MZ');
+  const dir = href.slice(0, href.lastIndexOf('/') + 1);
+  assert.equal(text(dir + 'SHA256SUMS.txt').trim(), createHash('sha256').update(bytes).digest('hex') + '  ' + filename);
+  assert.ok(text(dir + 'INSTALL.txt').includes(filename));
+  assert.match(home, /Windows 10\/11 x64/);
+});

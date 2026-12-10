@@ -1,0 +1,51 @@
+MIST 0.9.86
+MEEP Integrated Simulation Toolkit
+Windows 10 (build 19041 or later) or Windows 11, Intel or AMD x64
+Meep 1.36.0 with MPI, WSL 2
+
+0.9.86 restores the editor after an interrupted connection during startup.
+
+Installation
+
+1. Download MIST-0.9.86-Windows-x64-Setup.exe and connect to the internet.
+2. Run the installer. Windows may ask for administrator approval to enable WSL 2.
+   If a restart is required, reopen the same installer after restarting.
+3. Follow the wizard to set up Meep. The desktop window uses Microsoft Edge or Google Chrome.
+
+Slab test
+
+1. Double-click MIST-Install-Check-Slab.mist and click FDTD 실행 (Run FDTD).
+2. When the run shows 완료 (Complete), right-click the R and T monitors and select
+   결과 (Results). The 100 nm dielectric slab gives 13 points from 500 to 700 nm.
+   At 600 nm, the reference result is approximately 14.7% reflection and 85.3% transmission.
+3. Export a spectrum with CSV 저장 (Save CSV). Save the project, close it, then reopen
+   the saved .mist file. Check that the Complete status and the spectra are still visible.
+   A previous run took about 55 seconds on the test PC. Run times vary by computer.
+
+Updating and file verification
+
+Finish active calculations, save your work, and close MIST before running the installer.
+If Setup reports that the previous server is still running, restart Windows after your
+calculations finish and run Setup before reopening MIST.
+
+The installer is an unsigned research preview. SHA256SUMS.txt lists the checksums for
+both downloads. In the download folder, you can check the installer with PowerShell.
+
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\MIST-0.9.86-Windows-x64-Setup.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\MIST-Install-Check-Slab.mist'
+
+한국어 설치 및 검증 안내
+
+1. 인터넷에 연결한 Windows 10/11 x64 PC에서 위 설치 파일을 실행하세요.
+   WSL 2를 처음 켤 때 관리자 승인이나 재부팅이 필요할 수 있습니다. 재부팅하면
+   같은 설치 파일을 다시 실행하세요. 프로그램 창에는 Edge 또는 Chrome이 필요합니다.
+2. 설치가 끝나면 MIST-Install-Check-Slab.mist를 더블클릭하고 FDTD 실행을 누르세요.
+3. 완료 후 R과 T 모니터를 우클릭해 결과를 확인하고 CSV를 저장하세요.
+   검증용 박막은 500–700 nm에서 스펙트럼 13점을 보여줍니다. 이전 시험에서는
+   600 nm 반사율이 약 14.7%, 투과율이 약 85.3%였습니다.
+4. 프로젝트를 저장하고 닫았다가 저장한 .mist를 열어 완료 상태와 스펙트럼을 확인하세요.
+
+기존판을 업데이트할 때는 계산이 끝난 뒤 프로젝트를 저장하고 MIST를 닫으세요.
+설치 마법사가 기존 서버 실행을 알리면 Windows를 재부팅하고 MIST를 열기 전에
+0.9.86 설치 마법사를 다시 실행하세요.
+이 시험판은 Windows 코드 서명이 없습니다. 두 파일의 해시는 SHA256SUMS.txt에 있습니다.

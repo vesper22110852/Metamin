@@ -27,12 +27,16 @@ test("local HTML links, asset paths and fragment targets resolve", () => {
   }
 });
 
-test("academic home uses supplied photo and contacts, and links to the CV download", () => {
+test("About leads with the supplied profile photo, contacts, and direct CV download", () => {
   const home = readFileSync(join(root, "index.html"), "utf8");
   const about = readFileSync(join(root, "about.html"), "utf8");
-  assert.match(home, /src="assets\/portrait\.jpg"/);
-  assert.match(home, /alt="Portrait of Seokmin Kim"/);
-  assert.match(home, /href="about\.html\?v=9#cv-heading"/);
+  assert.doesNotMatch(home, /class="profile-card"|src="assets\/portrait\.jpg"/);
+  const card = about.match(/<main[^>]*>\s*<section class="profile-card"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(card, "About should open with the profile card");
+  assert.match(card, /src="assets\/portrait\.jpg"/);
+  assert.match(card, /alt="Portrait of Seokmin Kim"/);
+  assert.match(card, /I study how light interacts with metasurfaces/);
+  assert.match(card, /href="assets\/Metamin-CV\.pdf" download="Seokmin-Kim-CV\.pdf"/);
   assert.ok(!home.includes("wave-canvas"));
   assert.ok(!home.includes("metasurface.js"));
   for (const html of [home, about]) {
@@ -41,8 +45,6 @@ test("academic home uses supplied photo and contacts, and links to the CV downlo
     assert.match(html, /https:\/\/www\.linkedin\.com\/in\/seokmin-kim-969104386\//);
     assert.ok(!html.includes("gunyeal"));
   }
-  assert.match(about, /I study metasurfaces and inverse design/);
-  assert.match(about, /<a class="cv-download" href="assets\/Metamin-CV\.pdf" download="Seokmin-Kim-CV\.pdf">/);
   assert.equal(readFileSync(join(root, "assets/Metamin-CV.pdf")).subarray(0, 5).toString("ascii"), "%PDF-");
 });
 

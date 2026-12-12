@@ -13,6 +13,7 @@
   <link rel="canonical" href="https://vesper22110852.github.io/Metamin/">
   <link rel="icon" href="assets/favicon.svg?v=8" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css?v=10">
+  <link rel="stylesheet" href="assets/current-interest.css?v=2">
   <script src="assets/site.js?v=3" defer></script>
 </head>
 <body data-mist-page="research/mist.html">
@@ -31,23 +32,20 @@
   </header>
 
   <main id="main" class="site-shell">
-    <section class="profile-card" aria-labelledby="profile-title">
-      <div class="portrait-wrap">
-        <img class="profile-portrait" src="assets/portrait.jpg" width="354" height="472" alt="Portrait of Seokmin Kim" fetchpriority="high" decoding="async">
-      </div>
-      <div class="profile-copy">
-        <h1 id="profile-title">Seokmin Kim</h1>
-        <p class="profile-subtitle">Metasurfaces &amp; inverse design</p>
-        <p>I study how light interacts with metasurfaces and how we can use them to shape it. I still find it amazing that solving Maxwell’s equations on a computer can show me how light would behave in a device before it’s built. That curiosity is also why I like building tools that make optical simulations easier to run. Outside the lab, I enjoy working out and talking through ideas with people.</p>
-        <a class="email-link" href="mailto:ffnvkd1221@gmail.com"><span aria-hidden="true">@</span> ffnvkd1221@gmail.com</a>
-        <div class="profile-links" aria-label="Academic and professional profiles">
-          <a href="https://scholar.google.com/citations?hl=en&amp;user=9jJYjVEAAAAJ">Google Scholar</a>
-          <a href="https://www.linkedin.com/in/seokmin-kim-969104386/">LinkedIn</a>
-          <a href="about.html?v=9#cv-heading">CV</a>
-        </div>
-      </div>
-    </section>
+    <header class="page-header">
+      <h1>Seokmin Kim</h1>
+      <p class="page-intro">Metasurfaces &amp; inverse design</p>
+    </header>
 
+    <section class="current-interest" aria-labelledby="current-interest-heading">
+      <div class="current-interest-body">
+        <h2 id="current-interest-heading" class="eyebrow">What I’m thinking about</h2>
+        <h3>How can we make optical simulation easier to learn?</h3>
+        <p>When FDTD licenses were in short supply in my lab, I turned to Meep. Setting up my first simulations took some work, so I built MIST to make it easier for my labmates and me to test our ideas.</p>
+        <a href="research/mist.html">Explore MIST</a>
+      </div>
+      <img class="current-interest-mark" src="assets/mist/logo.svg" width="68" height="68" alt="" decoding="async">
+    </section>
   </main>
 
   <footer class="site-footer">

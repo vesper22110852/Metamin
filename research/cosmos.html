@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project COSMOS designs two separately trained diffractive stages to form and classify a holographic image in one optical pass.">
+  <meta name="theme-color" content="#f7f8fb">
+  <title>Project COSMOS — Metamin</title>
+  <link rel="canonical" href="https://vesper22110852.github.io/Metamin/research/cosmos.html">
+  <link rel="icon" href="../assets/favicon.svg?v=8" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css?v=10">
+  <link rel="stylesheet" href="../assets/project-detail.css?v=5">
+  <link rel="stylesheet" href="../assets/cosmos.css?v=6">
+  <script src="../assets/site.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-shell nav-wrap">
+      <a class="brand" href="../index.html?v=9" aria-label="Metamin home">Metamin</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html?v=9">Home</a>
+        <a href="../research.html?v=9" aria-current="page">Research</a>
+        <a href="../publications.html?v=9">Publications</a>
+        <a href="../notes.html?v=9">Notes</a>
+        <a href="../about.html?v=9">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-shell project-detail">
+    <header class="page-header project-detail-header">
+      <a class="back-link" href="../research.html?v=9">← Research</a>
+      <div class="project-title-row">
+        <h1>Project COSMOS</h1>
+        <p class="project-status">In progress</p>
+      </div>
+      <p class="page-intro">I design cascaded diffractive optics that form and classify holographic images in a single optical pass.</p>
+    </header>
+
+    <figure class="project-visual cosmos-figure" aria-labelledby="cosmos-schematic-title">
+      <div class="cosmos-schematic">
+        <h2 id="cosmos-schematic-title">Single-pass optical layout</h2>
+        <svg class="cosmos-symbols" width="0" height="0" aria-hidden="true">
+          <symbol id="cosmos-diffractive-layer" viewBox="0 0 50 90">
+            <path d="M2 21 39 9l6 4v62L8 87l-6-4Z" fill="#cbd8e6" stroke="currentColor"/>
+            <g transform="matrix(1 -.32 0 1 8 25)">
+              <rect width="37" height="62" fill="#eef4fa" stroke="currentColor"/>
+              <path d="M9.25 0v62M18.5 0v62M27.75 0v62M0 12.4h37M0 24.8h37M0 37.2h37M0 49.6h37"
+                    fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width=".65"/>
+              <path d="M9.25 0h9.25v12.4H9.25Zm18.5 12.4H37v12.4h-9.25ZM0 24.8h9.25v12.4H0Zm18.5 12.4h9.25v12.4H18.5ZM9.25 49.6h9.25V62H9.25Z"
+                    fill="#809dbd" fill-opacity=".8"/>
+              <path d="M18.5 12.4h9.25v12.4H18.5ZM9.25 24.8h9.25v12.4H9.25Zm18.5 24.8H37V62h-9.25Z"
+                    fill="#bdcfe1"/>
+            </g>
+          </symbol>
+          <symbol id="cosmos-diffractive-stage" viewBox="0 0 144 116">
+            <use href="#cosmos-diffractive-layer" x="20" y="9" width="50" height="90"/>
+            <use href="#cosmos-diffractive-layer" x="75" y="9" width="50" height="90"/>
+          </symbol>
+        </svg>
+        <ol class="cosmos-path" aria-label="Optical propagation path">
+          <li class="cosmos-node">
+            <div class="cosmos-node-art">
+              <svg viewBox="0 0 144 116" aria-hidden="true" focusable="false">
+                <path d="M47 36Q56 58 47 80m15-44Q71 58 62 80m15-44Q86 58 77 80m15-44Q101 58 92 80"
+                      fill="none" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <div class="cosmos-node-label"><strong>Incident light</strong></div>
+          </li>
+          <li class="cosmos-node">
+            <div class="cosmos-node-art">
+              <svg viewBox="0 0 144 116" aria-hidden="true" focusable="false">
+                <use href="#cosmos-diffractive-stage"/>
+              </svg>
+            </div>
+            <div class="cosmos-node-label">
+              <strong>Front stage</strong>
+              <span>Image formation</span>
+            </div>
+          </li>
+          <li class="cosmos-node">
+            <div class="cosmos-node-art">
+              <svg viewBox="0 0 144 116" aria-hidden="true" focusable="false">
+                <g transform="translate(40 33) skewY(-16)">
+                  <rect width="64" height="68" fill="#f7fbff" stroke="#708ba7" stroke-dasharray="3 3"/>
+                  <path d="M33 15h9v24h7v8h-7v8h-9v-8H14v-7Zm0 14-8 10h8Z" fill="#195393" fill-rule="evenodd"/>
+                </g>
+              </svg>
+            </div>
+            <div class="cosmos-node-label">
+              <strong>Holographic image</strong>
+              <span>Digit 4 at the image plane</span>
+            </div>
+          </li>
+          <li class="cosmos-node">
+            <div class="cosmos-node-art">
+              <svg viewBox="0 0 144 116" aria-hidden="true" focusable="false">
+                <use href="#cosmos-diffractive-stage"/>
+              </svg>
+            </div>
+            <div class="cosmos-node-label">
+              <strong>Rear stage</strong>
+              <span>Optical classification</span>
+            </div>
+          </li>
+          <li class="cosmos-node">
+            <div class="cosmos-node-art">
+              <span class="cosmos-class-label">Even</span>
+            </div>
+            <div class="cosmos-node-label"><strong>Predicted class</strong></div>
+          </li>
+        </ol>
+      </div>
+      <figcaption class="project-caption">Each separately trained D²NN stage is shown as two patterned diffractive layers. In this example, the front stage forms a holographic image of the digit 4, and its optical field continues to the rear stage for even–odd classification.</figcaption>
+    </figure>
+
+    <section class="content-section project-principles cosmos-overview" aria-label="Project overview">
+      <div class="cosmos-overview-grid">
+        <div>
+          <h2>Research focus</h2>
+          <p>I study how the spatial modes of light carry information between cascaded diffractive stages.</p>
+        </div>
+        <div>
+          <h2>Current status</h2>
+          <p>Numerical design and evaluation are complete. Optical experiments are in preparation.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-shell footer-inner">
+      <span>© <span data-current-year>2026</span> Seokmin Kim · Metamin</span>
+      <div class="footer-links">
+        <a href="mailto:ffnvkd1221@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=9jJYjVEAAAAJ">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/seokmin-kim-969104386/">LinkedIn</a>
+        <a href="https://github.com/vesper22110852">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

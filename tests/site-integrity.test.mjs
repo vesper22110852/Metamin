@@ -82,8 +82,7 @@ test("Research lists the three ongoing projects and keeps papers in Publications
   assert.match(research, /Ongoing projects/);
   assert.match(research, /href="research\/blackhole\.html\?v=9">Project Blackhole/);
   assert.match(research, /absorber beneath an OLED and RGB metamirrors/);
-  assert.match(research, /Project COSMOS/);
-  assert.match(research, /Hermite–Gaussian \(HG\) modes in a cascaded system/);
+  assert.match(research, /href="research\/cosmos\.html"[^>]*>Project COSMOS/);
   assert.match(research, /href="research\/mist\.html"[^>]*>Project MIST/);
   assert.equal((research.match(/class="project-card"/g) || []).length, 3);
   assert.equal((research.match(/>In progress</g) || []).length, 3);

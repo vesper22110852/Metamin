@@ -1,0 +1,161 @@
+.cosmos-schematic {
+  padding: clamp(22px, 3.5vw, 34px) clamp(18px, 3.5vw, 36px);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.cosmos-schematic h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+
+.cosmos-symbols {
+  position: absolute;
+}
+
+.cosmos-path {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 920px;
+  margin: 20px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.cosmos-path::before {
+  content: "";
+  position: absolute;
+  top: 54px;
+  inset-inline: calc(10% - 6px);
+  border-top: 1px dashed #aab9cc;
+}
+
+.cosmos-node {
+  position: relative;
+  min-width: 0;
+}
+
+.cosmos-node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 51px;
+  left: calc(100% + 4px);
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid #667e9a;
+  border-right: 1px solid #667e9a;
+  transform: rotate(45deg);
+}
+
+.cosmos-node-art {
+  display: grid;
+  height: 108px;
+  place-items: center;
+  color: #4c6580;
+}
+
+.cosmos-node-art svg {
+  display: block;
+  width: min(100%, 134px);
+  max-height: 100%;
+}
+
+.cosmos-class-label {
+  padding: 0 11px;
+  border-inline: 1px solid #708ba7;
+  background: var(--surface);
+  color: #195393;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.cosmos-node-label {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.cosmos-node-label span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cosmos-figure .project-caption {
+  border-top: 1px solid var(--line);
+}
+
+.cosmos-overview-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px 36px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.cosmos-overview-grid h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.cosmos-overview-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .cosmos-path {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    max-width: 275px;
+    margin-top: 16px;
+    text-align: left;
+  }
+
+  .cosmos-path::before {
+    inset: 37px auto 37px 41px;
+    border: 0;
+    border-left: 1px dashed #aab9cc;
+  }
+
+  .cosmos-node {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 0 12px;
+    align-items: center;
+    min-height: 74px;
+  }
+
+  .cosmos-node-art {
+    height: 74px;
+  }
+
+  .cosmos-node-label {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  .cosmos-node:not(:last-child)::after {
+    top: calc(100% + 3px);
+    left: 38px;
+    transform: rotate(135deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .cosmos-overview-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px;
+  }
+}

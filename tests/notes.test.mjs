@@ -11,16 +11,15 @@ test("Notes provides an empty writing space after the owner withdraws the draft"
   const html = read("notes.html");
   const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0];
   assert.ok(main, "Notes needs main content");
-  assert.ok(/<html lang="ko">/.test(html) || /<main[^>]*lang="ko"/.test(main)
-    || (/<p[^>]*lang="ko"[^>]*>장학금/.test(main) && /<section[^>]*lang="ko"/.test(main)),
-    "Korean introductory text and writing area need the appropriate language annotation");
+  assert.match(html, /<html lang="en">/);
+  assert.doesNotMatch(html, /\p{Script=Hangul}|\blang="ko(?:-[^"]*)?"/u);
   assert.match(html, /name="robots" content="noindex"/);
   assert.match(html, /href="assets\/notes\.css(?:\?[^"]*)?"/);
-  assert.match(main, /연구와 개발 과정에서 배운 것들/);
-  assert.match(main, /글 모아보기|글모아보기/);
+  assert.match(main, /Lessons from research and software development/);
+  assert.match(main, /id="notes-heading">Posts</);
   assert.equal((main.match(/class="note-card"/g) || []).length, 0);
   assert.match(main, /class="notes-count">0 posts</);
-  assert.match(main, /notes-empty|아직 공개된 글이 없습니다/);
+  assert.match(main, /<h3>No posts yet<\/h3>/);
   assert.doesNotMatch(main, /<article\b|href="(?:\.\/)?notes\//,
     "Unpublished drafts must not appear as public article cards or links");
   assert.doesNotMatch(main, /<button\b|role="(?:button|tab)"|href="#"|data-filter|aria-pressed/,
@@ -48,6 +47,8 @@ test("the archived research note stays unlisted and clearly unpublished", () => 
 
 test("the reusable Notes authoring template is not part of the deployment allowlist", () => {
   const template = read("scripts/templates/note.html");
+  assert.match(template, /<html lang="en">/);
+  assert.doesNotMatch(template, /\p{Script=Hangul}/u);
   assert.match(template, /name="robots" content="noindex"/);
   assert.match(template, /<article\b/);
   assert.match(template, /href="\.\.\/notes\.html\?v=9" aria-current="page"/);

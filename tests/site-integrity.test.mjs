@@ -72,7 +72,7 @@ test("all pages share five navigation items and a cache-versioned blue theme", (
   assert.doesNotMatch(css, /#8d2638/i);
 });
 
-test("Research contains only the two supplied ongoing projects; papers live in Publications", () => {
+test("Research lists the three ongoing projects and keeps papers in Publications", () => {
   const home = readFileSync(join(root, "index.html"), "utf8");
   const research = readFileSync(join(root, "research.html"), "utf8");
   const publications = readFileSync(join(root, "publications.html"), "utf8");
@@ -84,9 +84,10 @@ test("Research contains only the two supplied ongoing projects; papers live in P
   assert.match(research, /absorber beneath an OLED and RGB metamirrors/);
   assert.match(research, /Project COSMOS/);
   assert.match(research, /Hermite–Gaussian \(HG\) modes in a cascaded system/);
-  assert.equal((research.match(/class="project-card"/g) || []).length, 2);
-  assert.equal((research.match(/>In progress</g) || []).length, 2);
-  assert.equal((research.match(/class="project-card-heading"/g) || []).length, 2);
+  assert.match(research, /href="research\/mist\.html"[^>]*>Project MIST/);
+  assert.equal((research.match(/class="project-card"/g) || []).length, 3);
+  assert.equal((research.match(/>In progress</g) || []).length, 3);
+  assert.equal((research.match(/class="project-card-heading"/g) || []).length, 3);
   const css = readFileSync(join(root, "assets/site.css"), "utf8");
   assert.match(css, /\.project-grid\s*\{[^}]*grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(publications, /Journal of Optics/);

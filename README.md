@@ -48,7 +48,7 @@ Notes is visible in navigation, but its empty index is marked `noindex` and excl
 
 ### Adding a Note
 
-The site has no browser-based editor or account system. The owner can supply a title, body, and optional photographs in the conversation; add these as a static post after review. Korean and English posts are both supported. Do not invent scholarship results, interview details, conference attendance, dates, or quotations.
+The site has no browser-based editor or account system. The owner can supply a title, body, and optional photographs in the conversation; add these as a static post after review. Write public posts in English. Do not invent scholarship results, interview details, conference attendance, dates, or quotations.
 
 1. Copy `scripts/templates/note.html` to `notes/<short-english-slug>.html`. The template itself is excluded from deployment. Replace every `{{TOKEN}}`, set the article language, and use a confirmed post date (distinct from the event date).
 2. Use the provided `note-body` layout for headings, paragraphs, lists, and captioned photographs. Check photographs for permission and private information before adding them.
@@ -100,8 +100,9 @@ README, scripts, tests, and preview files are excluded from the Pages artifact, 
 - Repository safety: ~~private GitHub pushes can be used for backup~~ → the repository and its history are public; only reviewed material may be pushed.
 
 - Navigation: ~~Home / Research / Publications / About~~ → Home / Research / Publications / Notes / About.
-- Notes introduction: ~~Research and simulation notes.~~ → 장학금 지원과 면접, 학회에서의 경험, 그리고 일상의 기록.
-- Notes empty state: ~~No notes published yet.~~ → 아직 작성된 글이 없습니다. / 직접 겪은 일과 그 과정에서 배운 것들을 이곳에 차곡차곡 기록하려 합니다.
+- Notes introduction: ~~Korean introduction about research, software development, scholarships, conferences, and daily life~~ → Lessons from research and software development, experiences with scholarship applications and conferences, and occasional personal reflections.
+- Notes labels: ~~Korean posts heading and empty state~~ → Posts / No posts yet.
+- MIST installation guides: ~~Bilingual instructions and mixed-language interface labels~~ → English installation, update, checksum, and slab-test instructions.
 
 - Publication button: ~~Summary · 20s~~ → Summary. Destination and animation duration are unchanged.
 
@@ -111,7 +112,7 @@ Added the approved flower demo to the publication summary, between the device fi
 
 - Added heading: **An image revealed by polarization**.
 - Added scope: **Concept illustration based on the paper’s color response, not a fabricated or measured image-display device. The flowers and background both use the five geometry classes. Small y-polarized color differences are omitted here. The transition is illustrative, not a calculated polarization sweep.**
-- Standalone labels adapted for the English blog: ~~편광으로 드러나는 꽃 / 응용 콘셉트 / 단색 화면 / 꽃 이미지~~ → An image revealed by polarization / Application concept / Uniform color / Flower pattern revealed.
+- Standalone labels adapted for the English blog: ~~Korean demo labels~~ → An image revealed by polarization / Application concept / Uniform color / Flower pattern revealed.
 - The original standalone visual is retained separately. The blog uses a native SVG component with no Codex host dependency, no automatic animation and reduced-motion support; a static x-pol illustration remains available without JavaScript.
 
 ### Publication wording review

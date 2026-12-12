@@ -98,9 +98,9 @@ test("Research lists the three ongoing projects and keeps papers in Publications
   assert.match(legacy, /http-equiv="refresh" content="0; url=\.\.\/publications\/polarization-decoupled-cavity\.html\?v=9"/);
   const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
   assert.doesNotMatch(sitemap, /\/notes\/why-decoupling-matters|\/research\/polarization-decoupled-cavity/);
-  assert.doesNotMatch(sitemap, /https:\/\/vesper22110852\.github\.io\/Metamin\/notes(?:\/|\.html)/);
   assert.match(sitemap, /https:\/\/vesper22110852\.github\.io\/Metamin\/research\/blackhole\.html/);
-  assert.match(readFileSync(join(root, "notes.html"), "utf8"), /name="robots" content="noindex"/);
+  assert.match(sitemap, /\/Metamin\/notes\.html<\/loc>/);
+  assert.match(sitemap, /\/Metamin\/notes\/chung-mong-koo-scholarship-interview\.html<\/loc>/);
 });
 
 test("public portrait is JPEG without camera/editing metadata", () => {

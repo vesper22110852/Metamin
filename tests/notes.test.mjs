@@ -7,21 +7,23 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (file) => readFileSync(join(root, file), "utf8");
 
-test("Notes provides an empty writing space after the owner withdraws the draft", () => {
+test("Notes lists the published scholarship interview", () => {
   const html = read("notes.html");
   const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0];
   assert.ok(main, "Notes needs main content");
   assert.match(html, /<html lang="en">/);
   assert.doesNotMatch(html, /\p{Script=Hangul}|\blang="ko(?:-[^"]*)?"/u);
-  assert.match(html, /name="robots" content="noindex"/);
+  assert.doesNotMatch(html, /name="robots" content="noindex"/);
   assert.match(html, /href="assets\/notes\.css(?:\?[^"]*)?"/);
   assert.match(main, /Lessons from research and software development/);
   assert.match(main, /id="notes-heading">Posts</);
-  assert.equal((main.match(/class="note-card"/g) || []).length, 0);
-  assert.match(main, /class="notes-count">0 posts</);
-  assert.match(main, /<h3>No posts yet<\/h3>/);
-  assert.doesNotMatch(main, /<article\b|href="(?:\.\/)?notes\//,
-    "Unpublished drafts must not appear as public article cards or links");
+  assert.equal((main.match(/class="note-card"/g) || []).length, 1);
+  assert.match(main, /class="notes-count">1 post</);
+  assert.match(main, /href="notes\/chung-mong-koo-scholarship-interview\.html">My Chung Mong-Koo Scholarship Interview/);
+  const post = read("notes/chung-mong-koo-scholarship-interview.html");
+  assert.doesNotMatch(post, /name="robots" content="noindex"/);
+  assert.match(post, /src="\.\.\/assets\/notes\/cmk-screening-result\.jpg"/);
+  assert.match(post, /src="\.\.\/assets\/notes\/cmk-interview-certificate\.jpg"/);
   assert.doesNotMatch(main, /<button\b|role="(?:button|tab)"|href="#"|data-filter|aria-pressed/,
     "Decorative topics must not masquerade as working filters");
 });

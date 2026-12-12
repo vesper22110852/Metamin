@@ -29,6 +29,10 @@
 .note-body figure { margin: 32px 0; }
 .note-body figure img { width: 100%; height: auto; border-radius: 12px; }
 .note-body figcaption { margin-top: 9px; color: var(--muted); font-size: 13px; text-align: center; }
+.note-documents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.note-documents figure { margin: 0; }
+.note-documents a { display: block; aspect-ratio: 2 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.note-documents a > img { height: 100%; border-radius: 0; object-fit: contain; }
 .note-body blockquote { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--accent); color: var(--muted); }
 .note-body blockquote p:last-child { margin-bottom: 0; }
 .note-body code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .86em; }
@@ -58,6 +62,7 @@
   .note-card h3 { font-size: 20px; }
   .note-body { padding-top: 26px; font-size: 16px; }
   .note-body h2 { font-size: 23px; }
+  .note-documents { grid-template-columns: minmax(0, 1fr); }
   .note-body pre { padding: 16px; }
   .note-table th, .note-table td { padding: 10px 8px; }
 }

@@ -1,0 +1,35 @@
+MIST 0.9.117
+MEEP Integrated Simulation Toolkit
+Windows 10 (build 19041 or later) or Windows 11, Intel or AMD x64
+Meep 1.36.0 with MPI, WSL 2
+
+Installation
+
+1. Download MIST-0.9.117-Windows-x64-Setup.exe and MIST-Install-Check-Slab.mist
+   from the Project MIST page. An internet connection is required for setup.
+2. This research preview is unsigned. Check the two files against SHA256SUMS.txt
+   using the PowerShell commands below. Follow your lab's software policy.
+3. For an upgrade, save your projects, let active calculations finish, and close
+   MIST. Keep the original projects until you have checked the new installation.
+4. Run the installer. Windows may request administrator approval to enable WSL 2.
+   If the computer restarts, sign in and resume setup with the same installer.
+   Leave the separate Ubuntu recovery option unchecked for a normal upgrade.
+5. Open MIST from the desktop. Check that Meep 1.36.0 is connected and that the
+   FDTD region appears in the Objects panel. The desktop window uses Edge or Chrome.
+
+Slab test
+
+1. Open MIST-Install-Check-Slab.mist and run FDTD once. The test uses MPI 1
+   and a 10 nm grid. Slower machines may reach the 90-second time limit.
+2. Check the completion status. For a converged run, right-click the R and T
+   monitors and select Results. The 100 nm dielectric film has 81 samples from
+   400 to 720 nm. At 600 nm, expect about 14.8% reflection and 85.2% transmission.
+3. Save the project under a new name, reopen it, and compare the spectra and
+   completion status. If setup fails, use View log in the installer.
+
+File verification
+
+Open PowerShell in your download folder and compare both hashes with SHA256SUMS.txt.
+
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\MIST-0.9.117-Windows-x64-Setup.exe'
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\MIST-Install-Check-Slab.mist'

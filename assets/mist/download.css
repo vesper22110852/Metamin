@@ -68,6 +68,27 @@
   margin-top: 16px;
 }
 
+.mist-panel:only-child {
+  grid-column: 1 / -1;
+}
+
+.mist-panel:only-child .mist-file-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px 28px;
+}
+
+.mist-panel:only-child .mist-file-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+}
+
+.mist-panel:only-child .mist-file-list li > a {
+  margin-top: auto;
+}
+
 .mist-file-list {
   margin: 13px 0 0;
   padding: 0;

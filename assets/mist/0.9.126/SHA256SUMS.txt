@@ -1,0 +1,2 @@
+338c48b9b2b57c65883a5192e9b0d9ac9674f825b989b1517d9840a13fe29ef1  MIST-0.9.126-Windows-x64-Setup.exe
+207bbef2e12f7c8cae2ceaf570c72aea1ae20718351babcaf9398423af647c50  MIST-Install-Check-Slab.mist

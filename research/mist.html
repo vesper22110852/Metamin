@@ -1,43 +1,107 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MIST is a graphical desktop application for Meep-based photonics simulation and inverse design with adjoint and particle swarm optimization.">
-  <meta name="theme-color" content="#f7f8fb">
-  <title>Project MIST — Metamin</title>
-  <link rel="canonical" href="https://vesper22110852.github.io/Metamin/research/mist.html">
-  <link rel="icon" href="../assets/favicon.svg?v=8" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/site.css?v=10">
-  <link rel="stylesheet" href="../assets/project-detail.css?v=5">
-  <link rel="stylesheet" href="../assets/mist/download.css?v=3">
-  <script src="../assets/site.js?v=3" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>MIST · Metamin</title>
+<meta name="description" content="Build optical models, run Meep FDTD simulations, and explore reflection and transmission spectra in MIST.">
+<link rel="canonical" href="https://vesper22110852.github.io/Metamin/research/mist.html">
+<link rel="icon" type="image/svg+xml" href="../assets/mist/logo.svg">
+<link rel="stylesheet" href="../assets/site.css?v=10">
+<link rel="stylesheet" href="../assets/mist/download.css?v=3">
+<link rel="stylesheet" href="../assets/mist/overview.css">
+<script src="../assets/mist/ocean.js" defer></script>
+
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="site-shell nav-wrap">
-      <a class="brand" href="../index.html?v=9" aria-label="Metamin home">Metamin</a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="../index.html?v=9">Home</a>
-        <a href="../research.html?v=9" aria-current="page">Research</a>
-        <a href="../publications.html?v=9">Publications</a>
-        <a href="../notes.html?v=9">Notes</a>
-      </nav>
+<a class="skip-link" href="#workspace">Skip to content</a>
+<header class="top">
+ <div class="topbar wrap">
+   <div class="crumb"><a href="../index.html?v=9">Metamin</a><span class="divider"></span><a class="parent" href="../research.html?v=9">Research</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><a class="here" href="#mist-ocean">MIST</a></div>
+   <nav class="menu" aria-label="Project"><a class="tourlink" href="#workspace">Overview</a><a href="#examples">Examples</a><a class="pill" href="#download">Download <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v16m-6-6 6 6 6-6"/></svg></a></nav>
+ </div>
+</header>
+<main>
+<section id="mist-ocean" aria-label="MIST">
+  <div class="mo-frame">
+    <div class="mo-mark">
+      <div class="mo-sky" aria-hidden="true"></div>
+      <canvas aria-hidden="true"></canvas>
+      <div class="mo-symbol" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 400 400" role="img" aria-label="MIST Ocean">
+  <title>MIST · Ocean</title>
+  <defs>
+    <radialGradient id="night" cx=".26" cy="-.22" r="1.14">
+      <stop stop-color="#003579"/><stop offset=".43" stop-color="#001740"/><stop offset=".75" stop-color="#010d30"/><stop offset="1" stop-color="#001039"/>
+    </radialGradient>
+    <linearGradient id="edge" x2=".34" y2="1"><stop stop-color="#1266b5"/><stop offset=".23" stop-color="#001743"/><stop offset="1" stop-color="#000b27"/></linearGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="234" y1="162" x2="307" y2="223">
+      <stop stop-color="#001446"/><stop offset=".26" stop-color="#00429f"/><stop offset=".56" stop-color="#006ae5"/><stop offset=".73" stop-color="#0085ff"/><stop offset=".84" stop-color="#0078f7"/><stop offset="1" stop-color="#004cc6"/>
+    </linearGradient>
+    <linearGradient id="end" gradientUnits="userSpaceOnUse" x1="388" y1="160" x2="482" y2="248">
+      <stop stop-color="#001344"/><stop offset=".19" stop-color="#0053be"/><stop offset=".37" stop-color="#0084ff"/><stop offset=".59" stop-color="#00caff"/><stop offset=".69" stop-color="#00ddff"/><stop offset=".84" stop-color="#00c7ff"/><stop offset="1" stop-color="#0063ff"/>
+    </linearGradient>
+    <linearGradient id="rise" gradientUnits="userSpaceOnUse" x1="192" y1="116" x2="161" y2="306">
+      <stop stop-color="#b9ffe5"/><stop offset=".22" stop-color="#96ffda"/><stop offset=".38" stop-color="#59fdcf"/><stop offset=".55" stop-color="#00fbd5"/><stop offset=".72" stop-color="#00e7f9"/><stop offset=".85" stop-color="#00c9ff"/><stop offset="1" stop-color="#0381ff"/>
+    </linearGradient>
+    <linearGradient id="crest" gradientUnits="userSpaceOnUse" x1="352" y1="112" x2="320" y2="313">
+      <stop stop-color="#b4ffe2"/><stop offset=".15" stop-color="#92ffda"/><stop offset=".34" stop-color="#37face"/><stop offset=".48" stop-color="#00fadd"/><stop offset=".64" stop-color="#00e4f7"/><stop offset=".80" stop-color="#00b9ff"/><stop offset="1" stop-color="#18ffff"/>
+    </linearGradient>
+    <radialGradient id="light"><stop stop-color="#18fffe"/><stop offset="1" stop-color="#00faff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glint"><stop stop-color="#00ffc9"/><stop offset="1" stop-color="#00ffcf" stop-opacity="0"/></radialGradient>
+    <path id="wave" d="M101.6 245.1 C105 260 114 272 125 269 C156 262 155 111.3 229 111.3 C278 111.3 281 178 302.4 232.5 C318.9 182 331.7 111.4 378.4 111.4 C437 111.4 435 240 461 262.4 C471.6 271.2 481.8 261.4 484.4 245.2 C481.3 274.8 465 294.8 447.5 294.8 C403 294.8 398.7 215.6 372.3 206.3 C354.4 263.6 340 313.6 300.5 313.6 C252.5 313.6 246 215.3 215.4 206 C196.8 262.5 179.9 303.5 147 303.5 C123.9 303.5 107.2 281.4 101.6 245.1Z"/>
+    <clipPath id="cut"><use href="#wave"/></clipPath>
+  </defs>
+  <rect x=".6" y=".6" width="398.8" height="398.8" rx="87" fill="url(#night)" stroke="url(#edge)" stroke-width="1.2"/>
+  <g transform="translate(-93 -25.74) scale(1 1.035)">
+    <g clip-path="url(#cut)">
+      <path fill="url(#fold)" d="M90 95H500V330H90Z"/>
+      <path fill="url(#end)" d="M349 95H500V330H349Z"/>
+      <ellipse cx="426" cy="282" rx="41" ry="43" fill="url(#light)"/>
+      <ellipse cx="245" cy="286" rx="39" ry="49" fill="url(#light)"/>
+      <path fill="url(#rise)" d="M90 94H291V198C282 162 276 139.4 258.4 139.4C237.7 139.4 226.4 176 215.4 206L216 324H90Z"/>
+      <ellipse cx="137" cy="263" rx="41" ry="28" fill="url(#light)" opacity=".53"/>
+      <path fill="url(#crest)" d="M245 251C252 267 259 282.7 270.5 282.7C285.8 282.7 295.2 255 302.4 232.5L275 98H435V191C429 164 425.7 141 410.2 141C392.1 141 382.4 178 372.3 206.3L372 326H245Z"/>
+      <ellipse cx="417" cy="128" rx="19" ry="13" fill="url(#glint)"/>
+    </g>
+  </g>
+</svg></div>
     </div>
-  </header>
+    <div class="mo-word">
+      <h1>Welcome to MIST</h1>
+      <p>Design optical structures and simulate light with Meep.</p>
+    </div>
+    <a href="#workspace" class="mo-go">See Beyond <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <button type="button" class="mo-replay" aria-label="Replay animation">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6"/><path d="M3.6 9a8.5 8.5 0 1 1 0 6"/></svg>
+    Replay
+  </button>
+</section>
 
-  <main id="main" class="site-shell project-detail">
-    <header class="page-header project-detail-header">
-      <a class="back-link" href="../research.html?v=9">← Research</a>
-      <div class="project-title-row mist-heading">
-        <img src="../assets/mist/logo.svg" width="48" height="48" alt="">
-        <h1>Project MIST</h1>
-      </div>
-      <p class="page-intro">MIST (MEEP Integrated Simulation Toolkit) is a graphical desktop application built on Meep, an open-source finite-difference time-domain (FDTD) solver. In one interface, researchers can build optical models, configure sources and monitors, run simulations, and view or export spectra. For inverse design, MIST integrates adjoint-based optimization and particle swarm optimization (PSO).</p>
-    </header>
-
-    <section id="download" class="mist-release" aria-labelledby="mist-download-heading">
+<section id="workspace" aria-labelledby="overview-title">
+ <div class="wrap">
+  <h2 id="overview-title">MEEP Integrated Simulation Toolkit</h2>
+  <p>Build optical models, run Meep FDTD simulations, and inspect spectra in MIST. For inverse design, use adjoint optimization or particle swarm optimization&nbsp;(PSO).</p>
+  <div class="shots">
+   <figure>
+    <button type="button" aria-label="Enlarge the simulation workspace" aria-haspopup="dialog">
+     <span class="photo"><img src="../assets/mist/workspace.png" alt="MIST workspace with a thin film and two power monitors." width="1366" height="768"></span>
+    </button>
+    <figcaption>Simulation workspace</figcaption>
+   </figure>
+   <figure>
+    <button type="button" aria-label="Enlarge the reflection spectrum" aria-haspopup="dialog">
+     <span class="photo spectrum"><img src="../assets/mist/spectrum.png" alt="MIST Visualizer showing reflectance from 400 to 720 nm." width="1366" height="768"></span>
+    </button>
+    <figcaption>Reflection spectrum</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+<div class="resources">
+ <div class="wrap">
+<section id="download" class="mist-release" aria-labelledby="mist-download-heading">
       <div>
         <h2 id="mist-download-heading">Download</h2>
         <p class="mist-version">Version 1.0.0 · Meep 1.36.0</p>
@@ -50,37 +114,23 @@
       </div>
       <a class="mist-download" href="../assets/mist/1.0.0/MIST-1.0.0-Windows-x64-Setup.exe?v=33cc10e2" download="MIST-1.0.0-Windows-x64-Setup.exe">Download for Windows <span aria-hidden="true">↓</span></a>
     </section>
+<section id="examples" class="mist-panel" aria-labelledby="mist-examples-heading">
+ <h2 id="mist-examples-heading">Example files</h2>
+ <ul>
+  <li><a class="mist-file-link" href="../assets/mist/1.0.0/MIST-Install-Check-Slab.mist" download="MIST-Install-Check-Slab.mist" aria-label="Download Dielectric slab (.mist)">Dielectric slab</a></li>
+  <li><a class="mist-file-link" href="../assets/mist/03_PSO_Dichroic_10L.mist" download="03_PSO_Dichroic_10L.mist" aria-label="Download Dichroic mirror (.mist)">Dichroic mirror</a></li>
+ </ul>
+</section>
+ </div>
+</div>
+</main>
+<dialog id="enlarge" aria-label="Screenshot">
+ <button type="button" aria-label="Close">×</button>
+ <div></div>
+</dialog>
+<footer class="wrap">
+ <div class="foot"><span>© 2026 Seokmin Kim · Metamin</span><nav class="site-nav" aria-label="Metamin"><a href="../index.html?v=9">Home</a><a href="../research.html?v=9" aria-current="page">Research</a><a href="../publications.html?v=9">Publications</a><a href="../notes.html?v=9">Notes</a></nav><nav class="foot-links" aria-label="Contact"><a href="mailto:ffnvkd1221@gmail.com">Email</a><a href="https://scholar.google.com/citations?hl=en&amp;user=9jJYjVEAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/seokmin-kim-969104386/">LinkedIn</a><a href="https://github.com/vesper22110852">GitHub</a></nav></div>
+</footer>
 
-    <div class="mist-library">
-      <section id="examples" class="mist-panel" aria-labelledby="mist-examples-heading">
-        <h2 id="mist-examples-heading">Example files</h2>
-        <ul class="mist-file-list">
-          <li>
-            <h3>Dielectric slab</h3>
-            <p>Check your installation with a 100 nm film. At 600 nm, expect about 14.7% reflection and 85.3% transmission.</p>
-            <a class="mist-file-link" href="../assets/mist/1.0.0/MIST-Install-Check-Slab.mist" download="MIST-Install-Check-Slab.mist">Download slab test (.mist) <span aria-hidden="true">↓</span></a>
-          </li>
-          <li>
-            <h3>Dichroic mirror (PSO)</h3>
-            <p>Optimize 10 layer thicknesses to reflect blue light (400–480 nm) and transmit red light (600–720 nm). Both bands carry equal weight.</p>
-            <p>Double-click <strong>PSO - Blue R + Red T</strong> under Tasks, then select <strong>Run PSO</strong> for 1,200 evaluations.</p>
-            <a class="mist-file-link" href="../assets/mist/03_PSO_Dichroic_10L.mist" download="03_PSO_Dichroic_10L.mist">Download dichroic mirror (.mist) <span aria-hidden="true">↓</span></a>
-          </li>
-        </ul>
-      </section>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="site-shell footer-inner">
-      <span>© <span data-current-year>2026</span> Seokmin Kim · Metamin</span>
-      <div class="footer-links">
-        <a href="mailto:ffnvkd1221@gmail.com">Email</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=9jJYjVEAAAAJ">Google Scholar</a>
-        <a href="https://www.linkedin.com/in/seokmin-kim-969104386/">LinkedIn</a>
-        <a href="https://github.com/vesper22110852">GitHub</a>
-      </div>
-    </div>
-  </footer>
 </body>
 </html>

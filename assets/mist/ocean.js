@@ -11,7 +11,9 @@
    const x=(cubic(0)-101.6)/382.8;
    outline.push([x,(cubic(1)*1.035-225.74)/400,smooth(x*9)*smooth((1-x)*9),i<=204?-1:1]);
  }
- let resting=false,w=0,h=0,size=0,ms=2700,frame=0,started=0;
+ const mark=get('.mo-mark');
+ let resting=false,w=0,h=0,size=0,ms=0,frame=null,last=null;
+ let gentle=reduce.matches,inView=!('IntersectionObserver' in window);
  const dpr=()=>min(2,Math.max(1.5,window.devicePixelRatio||1));
  function measure(){
    const width=canvas.clientWidth,height=canvas.clientHeight,dim=symbol.offsetWidth;
@@ -55,6 +57,9 @@
  }
  function paint(t){
    if(!w)return;
+   // Reduced motion: fade in the finished mark without moving the page controls.
+   mark.style.opacity=gentle?smooth(t/450):1;
+   if(gentle)t=2700;
    const fold=smooth((t-410)/870),fade=smooth(t/210),bg=smooth((t-390)/920),ph=pi*2*1.43*(1-smooth(t/1170));
    const plate=smooth((t-1420)/240),snap=1+.04*smooth((t-1420)/200)-.04*smooth((t-1620)/130);
    const unit=(size/116)*min(1.25,.68+w/2200);
@@ -89,16 +94,38 @@
    cta.style.visibility=button>0?'visible':'hidden';
  }
  function tick(now){
-   if(!started)started=now;
-   ms=min(2700,now-started);paint(ms);
-   if(ms<2700)frame=requestAnimationFrame(tick);
+   frame=null;
+   if(document.hidden||!inView)return;
+   const end=gentle?450:2700;
+   // Count visible frames only, even if the first paint was delayed.
+   if(last!==null)ms=min(end,ms+min(100,max(0,now-last)));
+   last=now;
+   paint(ms);
+   if(ms<end)frame=requestAnimationFrame(tick);
  }
- function settle(){cancelAnimationFrame(frame);ms=2700;paint(ms)}
- function play(){cancelAnimationFrame(frame);started=0;ms=0;paint(ms);frame=requestAnimationFrame(tick)}
- replay.addEventListener('click',play);
- reduce.addEventListener('change',settle);
- measure();new ResizeObserver(measure).observe(canvas);window.addEventListener('resize',measure,{passive:true});
- if(!reduce.matches&&(!location.hash||location.hash==="#mist-ocean"))play();else settle();
+ function sync(){
+   if(frame!==null)cancelAnimationFrame(frame);
+   frame=null;last=null;
+   if(!document.hidden&&inView&&ms<(gentle?450:2700))frame=requestAnimationFrame(tick);
+ }
+ function play(reduced){
+   gentle=reduced;ms=0;paint(ms);sync();
+ }
+ replay.addEventListener('click',()=>play(false));
+ reduce.addEventListener('change',()=>{gentle=false;ms=2700;paint(ms);sync()});
+ document.addEventListener('visibilitychange',sync);
+ // A restored page retains the finished frame and does not rerun this script.
+ window.addEventListener('pageshow',event=>{if(event.persisted)play(reduce.matches)});
+ if('IntersectionObserver' in window){
+   new IntersectionObserver(([entry])=>{
+     inView=entry.isIntersecting;
+     sync();
+   }).observe(mark);
+ }
+ measure();
+ if('ResizeObserver' in window)new ResizeObserver(measure).observe(canvas);
+ window.addEventListener('resize',measure,{passive:true});
+ sync();
 })();
 
 (()=>{
